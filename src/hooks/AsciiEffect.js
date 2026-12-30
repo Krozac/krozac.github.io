@@ -205,6 +205,8 @@ class AsciiEffect {
 
 			for ( let y = 0; y < iHeight; y += 2 ) {
 
+				let openColor = '';
+
 				for ( let x = 0; x < iWidth; x ++ ) {
 
 					const iOffset = ( y * iWidth + x ) * 4;
@@ -218,12 +220,9 @@ class AsciiEffect {
 					let fBrightness;
 
 					fBrightness = ( 0.3 * iRed + 0.59 * iGreen + 0.11 * iBlue ) / 255;
-					// fBrightness = (0.3*iRed + 0.5*iGreen + 0.3*iBlue) / 255;
 
-					if ( iAlpha == 0 ) {
+					if ( iAlpha === 0 ) {
 
-						// should calculate alpha instead, but quick hack :)
-						//fBrightness *= (iAlpha / 255);
 						fBrightness = 1;
 
 					}
@@ -236,22 +235,46 @@ class AsciiEffect {
 
 					}
 
-					// good for debugging
-					//fBrightness = Math.floor(fBrightness * 10);
-					//strThisChar = fBrightness;
-
 					let strThisChar = aCharList[ iCharIdx ];
 
-					if ( strThisChar === undefined || strThisChar == ' ' )
+					if ( strThisChar === undefined || strThisChar === ' ' )
 						strThisChar = '&nbsp;';
 
 					if ( bColor ) {
 
-						strChars += '<span style=\''
-							+ 'color:rgb(' + iRed + ',' + iGreen + ',' + iBlue + ');'
-							+ ( bBlock ? 'background-color:rgb(' + iRed + ',' + iGreen + ',' + iBlue + ');' : '' )
-							+ ( bAlpha ? 'opacity:' + ( iAlpha / 255 ) + ';' : '' )
-							+ '\'>' + strThisChar + '</span>';
+						if ( strThisChar === '&nbsp;' && ! bBlock ) {
+
+							if ( openColor ) {
+
+								strChars += '</span>';
+								openColor = '';
+
+							}
+
+							strChars += '&nbsp;';
+
+						} else {
+
+							const qR = iRed & 0xf0;
+							const qG = iGreen & 0xf0;
+							const qB = iBlue & 0xf0;
+							const nextColor = qR + ',' + qG + ',' + qB;
+
+							if ( nextColor !== openColor ) {
+
+								if ( openColor ) strChars += '</span>';
+
+								strChars += '<span style=\'color:rgb(' + nextColor + ');'
+									+ ( bBlock ? 'background-color:rgb(' + nextColor + ');' : '' )
+									+ ( bAlpha ? 'opacity:' + ( iAlpha / 255 ) + ';' : '' )
+									+ '\'>';
+								openColor = nextColor;
+
+							}
+
+							strChars += strThisChar;
+
+						}
 
 					} else {
 
@@ -260,6 +283,8 @@ class AsciiEffect {
 					}
 
 				}
+
+				if ( openColor ) strChars += '</span>';
 
 				strChars += '<br/>';
 

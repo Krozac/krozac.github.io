@@ -4,10 +4,10 @@ import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import Home from './components/pages/Home';
 import Work from './components/pages/Work';
+import Homelab from './components/pages/Homelab';
 import About from './components/pages/About';
 import Frame from './components/layout/Frame';
 import Background from './components/common/Background';
-import Title from './components/common/Title';
 import ThemeSwitcher from './components/common/ThemeSwitcher';
 import './styles/App.css';
 
@@ -19,13 +19,13 @@ function App() {
             <Header />
             <Frame />
             <Background />
-            <Title />
             <Console />
             <ThemeSwitcher />
             <div className="content-wrapper">
                 <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/work" element={<Work />} />
+                    <Route path="/homelab" element={<Homelab />} />
                     <Route path="/about" element={<About />} />
                 </Routes>
             </div>

@@ -1,18 +1,17 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 
 const Title = () => {
   const currentDate = new Date().toLocaleDateString();
 
   return (
-    <div id="Title">
-      <div id="write-box">
-        <p id="write-box-header">portfolio-theoguenezan</p>
-        <p id="write-box-domain">@</p>
-        <p id="write-box-date">{currentDate}</p>
-        <p id="write-box-tild">~</p>
-        <p id="write-box-content"></p>
-      </div>
-    </div>
+    <span className="console-prompt" aria-hidden="true">
+        <span id="write-box-header">portfolio-theoguenezan</span>
+        <span id="write-box-domain">@</span>
+        <span id="write-box-date">{currentDate}</span>
+        <span id="write-box-tild">~</span>
+        <span id="write-box-content"></span>
+        <span className="console-prompt-mark">&gt;</span>
+    </span>
   );
 };
 

@@ -1,5 +1,6 @@
-import React, {useState, useEffect} from 'react';
+import React, { useState } from 'react';
 import { useCli } from '../../hooks/cli/useCli';
+import Title from './Title';
 
 export default function Console() {
     const cli = useCli();
@@ -85,9 +86,13 @@ export default function Console() {
                 ))}
             </div>
             <div className="input">
-                <p>{">"} </p>
+                <Title />
                 <input
+                    id="portfolio-command"
                     type="text"
+                    aria-label="Commande du portfolio"
+                    autoComplete="off"
+                    spellCheck="false"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     onKeyDown={runCommand}

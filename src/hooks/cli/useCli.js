@@ -14,6 +14,7 @@ function generateRoutes() {
     const routes = {
         home: {type:"internal", path:"/"},
         work: {type:"internal", path:"/work"},
+        homelab: {type:"internal", path:"/homelab"},
         about: {type:"internal", path:"/about"},
     };
 
